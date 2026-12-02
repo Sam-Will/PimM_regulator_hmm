@@ -1,0 +1,4 @@
+Model,N_train,HMM_len,MIBiG4_Actino_PAS_LuxR_detected,MIBiG4_Actino_PAS_LuxR_total,Min_Actino_PAS_LuxR_HSP,Min_Actino_PAS_LuxR_excl_LcmRI_HSP,CfaR_HSP_score,Max_Non_PAS_LuxR_Offtarget_HSP,Separation_Gap_bits
+Set_A_15_all_char,15,212,27,27,182.5,201.1,250.9,133.3,49.2
+Set_B_14_poly_WysR,14,212,27,27,141.4,141.4,141.4,131.5,9.9
+Set_C_13_poly_only,13,223,27,27,141.9,141.9,141.9,132.5,9.4
