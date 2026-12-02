@@ -6,10 +6,10 @@
 
 ## Model Overview
 
-This model is designed to identify **PimM-like (PAS–LuxR) pathway-specific transcriptional regulators** (~190–280 aa, combining an N-terminal PAS sensory domain and a C-terminal LuxR/GerE helix-turn-helix DNA-binding domain). Previously, antiSMASH did not annotate these genes as regulators, despite their central role in controlling the biosynthesis of a clinically important class of antifungal natural products.
+This model is designed to identify **PimM-like (PAS–LuxR) pathway-specific transcriptional regulators** (~190–280 aa, combining an N-terminal PAS sensory domain and a C-terminal LuxR/GerE helix-turn-helix DNA-binding domain). 
 
 ### Natural Product Classes Regulated by PimM-like Regulators
-Although strongly enriched in polyene macrolides, PAS–LuxR regulators also occur natively in several non-polyene pathways (and can cross-regulate non-polyene clusters such as oligomycin, avermectin, antimycin, clavulanic acid, and cephamycin C):
+PAS–LuxR regulators are primarily found in polyene macrolides but also occur in several non-polyene pathways (and can cross-regulate non-polyene clusters such as oligomycin, avermectin, antimycin, clavulanic acid, and cephamycin C):
 - **Polyene macrolides (clinical & antifungal NPs):** amphotericin B (`AmphRIV`), nystatin A1 (`NysRIV`), pimaricin/natamycin (`PimM`, `ScnRII`, `SgnM`), candicidin/FR-008 (`FscRI`), filipin (`PteF`, `FilF`), rimocidin (`RimR1`), tetramycin (`TtmRIV`), lucensomycin (`LcmRII`), aureofuscin (`AurJ3M`), reedsmycins (`RdmF`), NPP A1 (`NppRIV`/`CppRIV`)
 - **Non-polyene polyol/glycosylated macrolides (MIBiG 4.0):** caniferolide, cyphomycin, brasilinolide, aculeximycin, ibomycin, epemicin, notonesomycin
 - **Polyether ionophores:** salinomycin (`SalRIII`)
