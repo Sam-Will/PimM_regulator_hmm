@@ -1,0 +1,16 @@
+Sequence_ID,Regulator,Organism,Accession,MIBiG_BGC,Natural_Product,NP_Class,Is_Polyene,Length_aa,Experimental_Evidence,Notes
+PimM_CAM35468.1,PimM,Streptomyces natalensis,CAM35468.1,BGC0000125,Pimaricin (natamycin),Polyene macrolide (tetraene),True,192,PMID:17768260; PMID:22001323,"100% identical to SgnM (AQT01398.1, BGC0001690); deduplicated"
+ScnRII_B9V2R3,ScnRII,Streptomyces chattanoogensis L10,B9V2R3 (ADX66474.1),-,Natamycin (pimaricin),Polyene macrolide (tetraene),True,192,PMID:19763427; DOI:10.1007/s12275-009-0014-0,100% identical to SlnM (V5TD82); deduplicated
+AurJ3M_ACD75765.1,AurJ3M,Streptomyces aureofuscus SYAU0709,ACD75765.1,-,Aureofuscin,Polyene macrolide (tetraene),True,192,PMID:32423669; DOI:10.1016/j.enzmictec.2020.109532,
+FilF_A0A0K1XHM7,FilF,Streptomyces filipinensis,A0A0K1XHM7,-,Filipin,Polyene macrolide (pentaene),True,192,PMID:26246267; DOI:10.1186/s12934-015-0307-4,
+PteF_BAC68119.1,PteF,Streptomyces avermitilis MA-4680,BAC68119.1 (SAV_409),BGC0000059,Filipin,Polyene macrolide (pentaene),True,232,PMID:22001323; PMID:25104037,Contains 40-aa N-terminal extension relative to PimM
+AmphRIV_AAV37062.1,AmphRIV,Streptomyces nodosus,AAV37062.1,BGC0000015,Amphotericin B,Polyene macrolide (heptaene),True,243,PMID:22001323; DOI:10.1016/j.ymben.2011.09.011,
+FscRI_AAQ82551.1,FscRI,Streptomyces sp. FR-008,AAQ82551.1,BGC0000034,Candicidin / FR-008,Polyene macrolide (heptaene),True,222,PMID:25596245; PMID:32169936,
+NysRIV_AAF71781.1,NysRIV,Streptomyces noursei ATCC 11455,AAF71781.1 (ORF4),BGC0000115,Nystatin A1,Polyene macrolide (tetraene),True,210,PMID:14973026; PMID:22001323,
+RimR1_QAS68948.1,RimR1,Streptomyces rimosus M527,QAS68948.1,BGC0002106 (homolog),Rimocidin,Polyene macrolide (tetraene),True,253,PMID:36810073; DOI:10.1186/s12934-023-02039-9,Full 253-aa annotation; C-terminal 210 aa identical to BGC0002106 IH19_RS0119110
+TtmRIV_AFW98287.1,TtmRIV,Streptomyces ahygroscopicus,AFW98287.1,BGC0002540 (homolog),Tetramycin,Polyene macrolide (tetraene),True,207,PMID:26198909; PMID:27190146,100% identical to TetrRIV (K4H9F0); GenBank record labeled ttmRVI
+RdmF_AWW87421.1,RdmF,Streptomyces sp. CHQ-64,AWW87421.1,BGC0001755,Reedsmycins,Non-glycosylated polyene macrolide,True,232,PMID:29914489; DOI:10.1186/s12934-018-0943-6,
+CppRIV_ABV83236.1,CppRIV (NppRIV homolog),Pseudonocardia autotrophica,ABV83236.1,BGC0000116,NPP A1,Polyene macrolide (disaccharide tetraene),True,213,PMID:21259092; DOI:10.1007/s10295-011-0939-2,Rare actinomycete Pseudonocardia representative
+LcmRII_QSE03596.1,LcmRII,Streptomyces cyanogenus S136,QSE03596.1,BGC0002333,Lucensomycin,Polyene macrolide (tetraene),True,230,PMID:33568768; DOI:10.1038/s41598-021-82934-6,Experimentally active paralog (unlike LcmRI)
+WysR_AHA57376.1,WysR,Streptomyces ahygroscopicus subsp. wuyiensis CK-15,AHA57376.1,-,Wuyiencin,Nucleoside / peptidyl-nucleoside antifungal (non-polyene),False,193,PMID:25112317; PMID:32145135,Verified full PAS_4 (PF08448) + GerE (PF00196) domain architecture
+CfaR_C9ZEC8,CfaR,Streptomyces scabiei 87.22,C9ZEC8 (CBG74919.1 / SCAB_79591),BGC0002808,N-coronafacoyl-L-isoleucine (CFA-L-Ile),Type I PKS-amino acid phytotoxin (non-polyene),False,265,PMID:25826255; DOI:10.1371/journal.pone.0122450,Verified PAS (PF00989) + PAS_4 (PF08448) + GerE (PF00196)
