@@ -106,76 +106,12 @@ def plot_mibig4_score_distribution(df4: pd.DataFrame) -> None:
     plt.close(fig)
 
 
-def plot_cv_and_class_breakdown(loo_df: pd.DataFrame, manifest_df: pd.DataFrame, df4: pd.DataFrame) -> None:
-    """Two-panel validation figure: LOO vs LOCO bitscores and MIBiG 4.0 NP class breakdown."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.6), dpi=200, gridspec_kw={"width_ratios": [1.25, 1.0]})
-
-    # Panel A: LOO vs LOCO HSP bitscores
-    merged = loo_df.merge(
-        manifest_df[["Sequence_ID", "Regulator", "Is_Polyene"]],
-        left_on="target_name",
-        right_on="Sequence_ID",
-        how="left",
-    ).sort_values("antismash_hmmscan_hsp_score", ascending=True)
-
-    y = np.arange(len(merged))
-    colors = ["#0072B2" if p else "#D55E00" for p in merged["Is_Polyene"]]
-
-    ax1.scatter(merged["antismash_hmmscan_hsp_score"], y, color=colors, s=60, zorder=3, label="LOO HSP bitscore")
-    ax1.scatter(
-        merged["loco_antismash_hsp_score"],
-        y,
-        facecolors="none",
-        edgecolors=colors,
-        linewidths=1.6,
-        marker="D",
-        s=55,
-        zorder=3,
-        label="LOCO (>=90% ID) HSP bitscore",
-    )
-    for idx, (_, r) in enumerate(merged.iterrows()):
-        ax1.plot([r["loco_antismash_hsp_score"], r["antismash_hmmscan_hsp_score"]], [idx, idx], color="#999999", lw=1, zorder=2)
-
-    ax1.axvline(RECOMMENDED_CUTOFF, color="#111111", linestyle="--", lw=1.6, label=f"antiSMASH cutoff ({RECOMMENDED_CUTOFF:.0f})")
-    ax1.set_yticks(y)
-    ax1.set_yticklabels([f"{r['Regulator']} ({'Polyene' if r['Is_Polyene'] else 'Non-polyene'})" for _, r in merged.iterrows()], fontsize=8.8)
-    ax1.set_xlabel("antiSMASH hmmscan HSP bitscore (--nobias)", fontsize=10.5)
-    ax1.set_title("A. Leave-One-Out & Leave-One-Cluster-Out CV", fontsize=11.5, fontweight="bold")
-    ax1.legend(loc="lower right", fontsize=8, frameon=True)
-    ax1.spines["top"].set_visible(False)
-    ax1.spines["right"].set_visible(False)
-
-    # Panel B: MIBiG 4.0 hits above cutoff by Natural Product Category (unique BGCs)
-    above = df4[df4["passes_antismash_cov"] & (df4["antismash_hsp_score"] >= RECOMMENDED_CUTOFF)].copy()
-    bgc_cats = above.drop_duplicates(subset=["BGC_ID", "NP_Category"])
-    cat_counts = bgc_cats["NP_Category"].value_counts().sort_values(ascending=True)
-
-    bar_colors = ["#0072B2" if "Polyene macrolide" == c else "#E69F00" for c in cat_counts.index]
-    bars = ax2.barh(np.arange(len(cat_counts)), cat_counts.values, color=bar_colors, edgecolor="white")
-    ax2.set_yticks(np.arange(len(cat_counts)))
-    ax2.set_yticklabels(cat_counts.index, fontsize=9.2)
-    ax2.set_xlabel("Number of distinct MIBiG 4.0 BGCs (>= 165 bits)", fontsize=10.5)
-    ax2.set_title("B. MIBiG 4.0 BGCs Above Cutoff (>=165 bits)", fontsize=10.8, fontweight="bold")
-    ax2.set_xlim(0, max(cat_counts.values) + 3)
-    for bar in bars:
-        w = bar.get_width()
-        ax2.text(w + 0.3, bar.get_y() + bar.get_height() / 2, f"{int(w)}", va="center", fontsize=9.5, fontweight="bold")
-    ax2.spines["top"].set_visible(False)
-    ax2.spines["right"].set_visible(False)
-
-    fig.tight_layout()
-    fig.savefig(FIG_DIR / "cv_and_class_breakdown.png", dpi=200)
-    plt.close(fig)
-
-
 def main() -> None:
     loo_df = pd.read_csv(LOO_CSV)
-    manifest_df = pd.read_csv(MANIFEST_CSV)
     df4 = pd.read_csv(MIBIG4_CSV)
     sweep_df = pd.read_csv(SWEEP_CSV)
 
     plot_mibig4_score_distribution(df4)
-    plot_cv_and_class_breakdown(loo_df, manifest_df, df4)
 
     above = df4[df4["passes_antismash_cov"] & (df4["antismash_hsp_score"] >= RECOMMENDED_CUTOFF)]
     below = df4[~(df4["passes_antismash_cov"] & (df4["antismash_hsp_score"] >= RECOMMENDED_CUTOFF))]

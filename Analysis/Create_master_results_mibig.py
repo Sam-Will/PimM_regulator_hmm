@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Benchmark the PimM-like (PAS-LuxR) HMM against MIBiG 3.1 and MIBiG 4.0.
+"""Benchmark the PimM-like (PAS-LuxR) HMM against MIBiG 4.0.
 
-Replicates the Sam-Will/StrR_regulator_hmm hmmscan workflow (--noali --nobias)
-and adds antiSMASH extras.py simulation (-E 1E-16 + HSP coverage refinement),
+Runs hmmscan (--noali --nobias), HSP coverage refinement (-E 1E-16),
 MIBiG 4.0 compound/class metadata, and Pfam-A domain architecture annotation.
 """
 
@@ -25,13 +24,11 @@ HMM_PATH = ROOT / "model" / "PimM_model.hmm"
 DATA_DIR = ROOT / "data"
 ANALYSIS_DIR = ROOT / "Analysis"
 
-MIBIG31_FASTA = DATA_DIR / "mibig_prot_seqs_3.1.fasta"
 MIBIG40_FASTA = DATA_DIR / "mibig_prot_seqs_4.0.fasta"
 MIBIG40_JSON_DIR = DATA_DIR / "mibig_json_4.0" / "mibig_json_4.0"
 PFAM_MIBIG4_TBL = DATA_DIR / "pfam_mibig4.tbl"
 PFAM_HMM = DATA_DIR / "diagnostic_pfam.hmm"
 
-OUT_31_CSV = ANALYSIS_DIR / "mibig_3.1_hmmsearch_results.csv"
 OUT_40_CSV = ANALYSIS_DIR / "mibig_4.0_hmmsearch_results.csv"
 OUT_SWEEP_CSV = ANALYSIS_DIR / "antismash_threshold_sweep.csv"
 
@@ -269,13 +266,7 @@ def main() -> None:
     meta4 = load_mibig4_metadata()
     lengths4 = read_fasta_lengths(MIBIG40_FASTA)
 
-    # 1. MIBiG 3.1 (comparability with StrR_regulator_hmm)
-    df31 = run_hmmscan_mibig(MIBIG31_FASTA, hmm_len)
-    df31["BGC_ID"] = df31["target_name"].str.split("|").str[0].str.split(".").str[0]
-    df31.to_csv(OUT_31_CSV, index=False)
-    print(f"Saved {len(df31)} MIBiG 3.1 hits to {OUT_31_CSV}")
-
-    # 2. MIBiG 4.0 full scan + enrichment
+    # 1. MIBiG 4.0 full scan + enrichment
     df40 = run_hmmscan_mibig(MIBIG40_FASTA, hmm_len)
     enriched_rows = []
     for _, row in df40.iterrows():
